@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R AND P Network Project Solution</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#f8fafc; }
+
+/* Header */
+header {
+    background:#020617;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+/* Section */
+.section {
+    padding:50px;
+    text-align:center;
+}
+
+/* Hero */
+.hero {
+    background:linear-gradient(to left,#0ea5e9,#1e3a8a);
+    color:white;
+    padding:100px 20px;
+}
+
+/* Services */
+.services {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card {
+    background:white;
+    margin:15px;
+    width:220px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover { transform:scale(1.05); cursor:pointer; }
+
+/* WHY */
+.why {
+    background:#1e3a8a;
+    color:white;
+}
+
+/* Contact */
+input, textarea {
+    width:80%;
+    padding:10px;
+    margin:10px;
+}
+
+button {
+    padding:10px 20px;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* WhatsApp floating */
+.whatsapp {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:15px;
+    border-radius:50%;
+}
+
+/* MODAL */
+.modal {
+  display:none;
+  position:fixed;
+  z-index:1000;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background:white;
+  margin:10% auto;
+  padding:20px;
+  width:80%;
+  max-width:500px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.close {
+  float:right;
+  font-size:22px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>R AND P Network Project Solution</h2>
+</header>
+
+<section class="hero">
+<h1>Complete IT & Security Solutions</h1>
+<p>Reliable | Secure | Scalable</p>
+<p>We provide comprehensive IT solutions integrated with high-quality surety services, acting as a strategic partner to enhance business resilience and operational continuity. Technically, our solutions encompass end-to-end network infrastructure management, cloud-based services (IaaS/PaaS/SaaS), customized software development, and proactive cybersecurity protocols (such as firewall management, threat detection, and data encryption). Complementing this, our surety services provide crucial financial guarantees and performance bonds that secure contractual obligations, mitigating risks associated with system downtime or project delivery. By combining robust IT infrastructure with regulatory-compliant surety mechanisms, we ensure maximum system uptime, data integrity, and financial confidence for our clients."</p>
+
+</section>
+
+<section class="section">
+<h2>Our Services</h2>
+
+<div class="services">
+  <div class="card" onclick="showService('auditing')"> Auditing</div>
+  <div class="card" onclick="showService('cctv')"> CCTV Installation</div>
+  <div class="card" onclick="showService('networkDesign')"> Network Designing</div>
+  <div class="card" onclick="showService('networkInstall')"> Network Installations</div>
+  <div class="card" onclick="showService('cabling')"> Structured Cabling</div>
+  <div class="card" onclick="showService('security')"> Security Solutions</div>
+  <div class="card" onclick="showService('staffing')"> Staffing Solution</div>
+</div>
+
+</section>
+<section class="section why">
+<h2>Why Choose Us</h2>
+<p>✔ 5+ Years Experience</p>
+<p>✔ Pan India Service</p>
+<p>✔ Fast Deployment</p>
+<p>✔ Affordable Pricing</p>
+</section>
+
+<section class="section">
+<h2>Contact Us</h2>
+<p><strong>Contact No: 9373212086</strong></p>
+
+<form onsubmit="sendToWhatsApp(); return false;">
+  <input type="text" name="name" placeholder="Your Name" required><br>
+  <input type="email" name="email" placeholder="Your Email" required><br>
+  <textarea name="message" placeholder="Your Requirement" required></textarea><br>
+
+  <button type="submit">Send Inquiry</button>
+</form>
+
+<p>📞 9373212086 | 📧 randpnetworksolution@gmail.com</p>
+</section>
+
+<footer style="background:#020617;color:white;text-align:center;padding:20px;">
+© 2026 R AND P Network Project Solution
+</footer>
+
+<a href="https://wa.me/919373212086" class="whatsapp">💬</a>
+
+<!-- MODAL -->
+<div id="serviceModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="serviceTitle"></h2>
+    <p id="serviceDesc"></p>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+// Service Popup
+function showService(service) {
+  let title = "";
+  let desc = "";
+
+  if(service === "auditing") {
+    title = "Auditing";
+    desc = "An IT audit is a comprehensive examination of an organization's information technology infrastructure, policies, and operations to evaluate system controls, data integrity, security, and efficiency. It ensures compliance with regulations, mitigates cybersecurity risks, and validates that IT systems support overall business goals.";
+  }
+  else if(service === "cctv") {
+    title = "CCTV Installation";
+    desc = "Mounting cameras (dome/bullet) and connecting them to a recorder (DVR/NVR) using coaxial or Ethernet (Cat6) cables, optimized by planning camera locations to cover entry points";
+  }
+  else if(service === "networkDesign") {
+    title = "Network Designing";
+    desc = "The strategic planning and structuring of computer network infrastructure including hardware, software, and topology to meet an organization's specific performance, security, and scalability needs.";
+  }
+  else if(service === "networkInstall") {
+    title = "Network Installations";
+    desc = "The structured process of setting up hardware (cables, routers, switches) and software to enable secure, reliable communication..";
+  }
+  else if(service === "cabling") {
+    title = "Structured Cabling";
+    desc = "Organized cabling for better infrastructure.";
+  }
+  else if(service === "security") {
+    title = "Security Solutions";
+    desc = "A standardized, organized, and modular telecommunications infrastructure designed to support data, voice, and video applications within a building or campus. ";
+  }
+  else if(service === "staffing") {
+    title = "Staffing Solution";
+    desc = "Provide flexible, short-term, or project-based professionals, allowing businesses to scale quickly, reduce hiring risks, and manage compliance without long-term employment liabilities.";
+	
+  }
+
+  document.getElementById("serviceTitle").innerText = title;
+  document.getElementById("serviceDesc").innerText = desc;
+  document.getElementById("serviceModal").style.display = "block";
+}
+
+function closeModal() {
+  document.getElementById("serviceModal").style.display = "none";
+}
+
+// WhatsApp Form Submit
+function sendToWhatsApp() {
+  let name = document.querySelector('input[name="name"]').value;
+  let email = document.querySelector('input[name="email"]').value;
+  let message = document.querySelector('textarea[name="message"]').value;
+
+  let phone = "919373212086";
+
+  let url = "https://wa.me/" + phone + "?text="
+    + "Name: " + name + "%0a"
+    + "Email: " + email + "%0a"
+    + "Requirement: " + message;
+
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
